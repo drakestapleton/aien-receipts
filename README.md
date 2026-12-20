@@ -8,7 +8,7 @@ bodies, commands, stdout, stderr or raw logs; a signature alone cannot re-run or
 This repository holds data only: no code, no workflows, no secrets. The single exception is the
 org audit under [`audit/`](audit/README.md), which carries its own checker and two workflows.
 
-Supports [Sovereign Intelligence (SI)](https://github.com/aien-dev/sovereign-intelligence).
+Supports [Sovereign Intelligence (SI)](https://interplane.io/drakestapleton/sovereign-intelligence).
 Every claim the project makes is meant to resolve to a bundle on this shelf.
 
 **Status (2026-10-26): in use.** The first bundles were published on 2026-10-16, and
@@ -30,7 +30,7 @@ receipt bridge and required-PR-check policy are historical, not current.
 <repo>/<sha>/bundle.json
 ```
 
-- `<repo>` is the GitHub repository name under `aien-dev`.
+- `<repo>` is the GitHub repository name under `drakestapleton`.
 - `<sha>` is the full 40-character commit hash of the verified commit in that repository.
 - `bundle.json` is the signed summary bundle produced by `aien-test bundle-sign` on the machine
   that ran the gates (the DGX Spark). It carries a receipt **digest** and verdict per gate,
@@ -56,7 +56,7 @@ signed output, so anyone can read and re-verify a bundle with the public key.
 ## Receipt index
 
 [`index/receipt_index.json`](index/receipt_index.json) lists the receipts that may be cited, from
-this shelf and from `aien-dev/omega-evidence`, with pinned commits, live SHA-256 digests, the
+this shelf and from `drakestapleton/omega-evidence`, with pinned commits, live SHA-256 digests, the
 correction that applies and the effective verdict. `tools/replay_receipt.py replay --all`
 refetches every entry, checks the shelf HEAD for a correction added later, and refuses any
 drift or any field it does not check. A correction file outranks the historical status, so the
@@ -66,7 +66,7 @@ check, and the few values taken on trust, are described in
 
 ## How it works / How I built it
 
-The [pipeline design record](https://github.com/aien-dev/aien-architecture/blob/efbba982f5c095e3ae71c057b22faaafc11ed84d/docs/adr/0033-aien-verification-pipeline.md)
+The [pipeline design record](https://interplane.io/drakestapleton/aien-architecture-mv/blob/main/docs/adr/0033-aien-verification-pipeline.md)
 identifies the problem: repeated hosted setup and hardware tests that need Spark.
 The worker publishes a signed, commit-bound bundle; an independent consumer uses
 base-branch trust anchors to check it rather than trusting the candidate's own key
@@ -87,7 +87,7 @@ Neither a signature-only check nor a green advisory PR check replaces the full s
   given `<repo>/<sha>` is published once and never rewritten.
   A new verification of the same commit is a new commit here that must carry the same bytes.
 - No workflows run on the bundles. The only workflows are the two org-audit jobs scoped to
-  `audit/` (I approved them on 2026-10-26; ADR 0033 addendum, aien-dev/aien-architecture-mv#337).
+  `audit/` (I approved them on 2026-10-26; ADR 0033 addendum, drakestapleton/aien-architecture-mv#337).
 - Published by the AIEN verification pipeline on the DGX Spark; see the `aien-architecture`
   repository for the pipeline doctrine (ADR 0033, manifest v2).
 
